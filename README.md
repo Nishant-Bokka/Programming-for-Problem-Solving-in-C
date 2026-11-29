@@ -14,8 +14,20 @@ This repository is organized into three distinct working directories:
 * `class-common-assignment/`
   Reserved for common lab/class assignment problem sets and shared coursework solutions.
 
-* `group-project/`
-  Reserved for collaborative group project development and team deliverables.
+* `K-ary tree - Group Project/`
+  Contains 5 standalone, fully verified C programs implementing the core architectural components, multi-way traversal algorithms, and memory management for General $K$-ary Trees in standard C.
+
+---
+
+## Group Project Index: General K-ary Trees in C
+
+| Program | Source File | Description |
+| :--- | :--- | :--- |
+| **Program 1** | [`program1_node_creation_insertion_deallocation.c`](<K-ary tree - Group Project/program1_node_creation_insertion_deallocation.c>) | K-ary Tree Lifecycle Management (Node Creation, Dynamic Child Insertion, and Post-Order Deallocation) |
+| **Program 2** | [`program2_depth_first_traversals.c`](<K-ary tree - Group Project/program2_depth_first_traversals.c>) | Depth-First Search Traversals (Preorder and Postorder Multi-Way Traversals) |
+| **Program 3** | [`program3_breadth_first_level_order.c`](<K-ary tree - Group Project/program3_breadth_first_level_order.c>) | Breadth-First (Level-Order) Traversal with FIFO Queue for Quadtrees ($K=4$) |
+| **Program 4** | [`program4_structural_metrics_and_search.c`](<K-ary tree - Group Project/program4_structural_metrics_and_search.c>) | Structural Metrics Calculation (Tree Height, Total Nodes, Leaf Nodes) and Multi-Way Key Search |
+| **Program 5** | [`program5_lcrs_tree_representation.c`](<K-ary tree - Group Project/program5_lcrs_tree_representation.c>) | Left-Child Right-Sibling (LCRS) Binary Representation and Recursive Preorder Traversal |
 
 ---
 
