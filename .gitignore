@@ -1,0 +1,19 @@
+# Compiled Binaries and Object Files
+*.out
+a.out
+*.exe
+*.o
+*.obj
+
+# Build Directories
+build/
+bin/
+/tmp/
+
+# Editor and System Metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
