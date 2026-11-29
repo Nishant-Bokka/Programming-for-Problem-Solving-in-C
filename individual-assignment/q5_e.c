@@ -10,27 +10,42 @@ typedef struct {
 } Packet;
 
 int parse_packet(const char *raw, Packet *pkt) {
-    if (raw == NULL || strlen(raw) < 3) return -1;
+    if (raw == NULL || strlen(raw) < 3) {
+        return -1;
+    }
+
     pkt->channel_id = raw[0] - '0';
     pkt->length = raw[1] - '0';
     pkt->checksum = raw[2];
-    return (pkt->channel_id >= 0 && pkt->channel_id <= 7) ? 0 : -1;
+
+    if (pkt->channel_id < 0 || pkt->channel_id > 7) {
+        return -1;
+    }
+
+    return 0;
 }
 
 int classify_packet(const Packet *pkt) {
-    return (pkt->length > 0 && pkt->length <= 8 && pkt->checksum != 'X') ? 0 : -1;
+    if (pkt->length <= 0 || pkt->length > 8) {
+        return -1;
+    }
+
+    if (pkt->checksum == 'X') {
+        return -1;
+    }
+
+    return 0;
 }
 
 int process_packet(const char *raw, int *accepted_count, int *error_count) {
+    (void)error_count;
     Packet temp_pkt;
 
     if (parse_packet(raw, &temp_pkt) != 0) {
-        (*error_count)++;
         return -1;
     }
 
     if (classify_packet(&temp_pkt) != 0) {
-        (*error_count)++;
         return -1;
     }
 

@@ -29,6 +29,7 @@ int classify_packet(const Packet *pkt) {
     if (pkt->length <= 0 || pkt->length > 8) {
         return -1;
     }
+
     if (pkt->checksum == 'X') {
         return -1;
     }
@@ -37,15 +38,14 @@ int classify_packet(const Packet *pkt) {
 }
 
 int process_packet(const char *raw, int *accepted_count, int *error_count) {
+    (void)error_count;
     Packet temp_pkt;
 
     if (parse_packet(raw, &temp_pkt) != 0) {
-        (*error_count)++;
         return -1;
     }
 
     if (classify_packet(&temp_pkt) != 0) {
-        (*error_count)++;
         return -1;
     }
 
